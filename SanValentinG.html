@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gemmita 💖</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#ff3e6c;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#ff3e6c;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    background:#888;
+    color:white;
+    position:absolute;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{ transform: translateY(100vh) scale(1); opacity:1;}
+    100%{ transform: translateY(-10vh) scale(1.5); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>¿Quieres ser mi San Valentín, Gemmita? 💖</h1>
+    <button id="yesBtn">Sí 💘</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+let noCount = 0;
+
+noBtn.addEventListener("mouseover", function(){
+    noCount++;
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    noBtn.innerText = [
+        "¿Segura? 😢",
+        "Piénsalo bien 🥺",
+        "No seas así 😭",
+        "Mi corazón... 💔",
+        "El destino dice que sí 😌"
+    ][Math.min(noCount,4)];
+
+    yesBtn.style.transform = "scale(" + (1 + noCount*0.1) + ")";
+});
+
+yesBtn.addEventListener("click", function(){
+    document.body.innerHTML = `
+    <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center;background:linear-gradient(135deg,#ff758c,#ff7eb3);color:white;padding:20px;">
+        <h1 style="font-size:40px;">Sabía que dirías que sí 💖</h1>
+        <p style="max-width:600px;font-size:22px;">
+        "El amor no consiste en mirarse el uno al otro,
+        sino en mirar juntos en la misma dirección."
+        — Antoine de Saint-Exupéry
+        </p>
+        <br>
+        <p style="max-width:600px;font-size:20px;">
+        Desde hoy no solo quiero un 14 de febrero contigo,
+        quiero cada día donde tu sonrisa sea mi lugar favorito.
+        Si el universo escribió destinos,
+        el mío definitivamente tiene tu nombre.
+        </p>
+    </div>
+    `;
+
+    for(let i=0;i<30;i++){
+        let heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerText="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(3+Math.random()*3)+"s";
+        document.body.appendChild(heart);
+    }
+});
+</script>
+
+</body>
+</html>
